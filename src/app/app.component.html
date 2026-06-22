@@ -1,5 +1,47 @@
-<div>
-  <p>
-    diana
-  </p>
+<div class="wrapper">
+  <div class="card">
+    <h1>Şifrə Oluşdur</h1>
+
+    <div class="options">
+      <label class="checkbox-label">
+        <input type="checkbox" [(ngModel)]="useLetters" />
+        Əlifba istifadə et
+      </label>
+
+      <label class="checkbox-label">
+        <input type="checkbox" [(ngModel)]="useNumbers" />
+        Rəqəm istifadə et
+      </label>
+
+      <label class="checkbox-label">
+        <input type="checkbox" [(ngModel)]="useSymbols" />
+        Simvol istifadə et
+      </label>
+    </div>
+
+    <div class="length-section">
+      <label for="lengthRange">
+        Şifrə uzunluğu: <strong>{{ length }}</strong>
+      </label>
+      <input
+        id="lengthRange"
+        type="range"
+        min="4"
+        max="32"
+        [(ngModel)]="length"
+      />
+    </div>
+
+    <p *ngIf="!isValid" class="warning">
+      Ən azı bir seçim edin.
+    </p>
+
+    <button class="btn" (click)="generate()" [disabled]="!isValid">
+      Yarat
+    </button>
+
+    <div class="result" *ngIf="generatedPassword">
+      <span>{{ generatedPassword }}</span>
+    </div>
+  </div>
 </div>
